@@ -13,7 +13,7 @@
 <title>Scrobble</title>
 <style>
 :root{--text:#f5f5f7;--sec:#a1a1a6;--ter:#8e8e93;--hair:#232325;--out:#48484a;--field:#141416;--sheet:#111113;--accent:#f5f5f7;
---st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+--serif:ui-serif,"New York","Iowan Old Style",Georgia,serif;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#000;color:var(--text);font:16px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
@@ -27,7 +27,7 @@ svg{display:block}
 .ib{width:44px;height:44px;display:grid;place-items:center;color:var(--text)}
 .ib:active{opacity:.6}
 .eyebrow{font-size:12px;font-weight:600;letter-spacing:1.4px;color:var(--ter);text-transform:uppercase}
-h1{margin:2px 0 0;font-size:34px;font-weight:700;letter-spacing:-.6px}
+h1{margin:2px 0 0;font-family:var(--serif);font-size:34px;font-weight:600;letter-spacing:-.4px}
 .pad{padding:0 20px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:16px 20px 18px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
@@ -63,7 +63,22 @@ h1{margin:2px 0 0;font-size:34px;font-weight:700;letter-spacing:-.6px}
 @keyframes wv{50%{height:100%}}
 .hero{display:flex;justify-content:center;padding:8px 0 26px}
 .hero .art{width:250px;box-shadow:0 20px 50px rgba(0,0,0,.55)}
-.title2{margin:0;font-size:26px;font-weight:700;letter-spacing:-.5px;line-height:1.15}
+.title2{margin:0;font-family:var(--serif);font-size:30px;font-weight:600;letter-spacing:-.3px;line-height:1.12}
+.albumPage{background-color:#262626;transition:background-color .6s;min-height:100%}
+.albumTop{padding-bottom:26px}
+.albumTop .hero{padding:4px 0 22px}
+.albumTop .hero .art{box-shadow:0 18px 44px rgba(0,0,0,.45)}
+.c{text-align:center;display:block;width:100%;padding:0 24px}
+.kicker{font-size:15px;color:rgba(255,255,255,.62);margin-bottom:8px}
+.albumTop .sub{margin-top:8px;font-size:18px;font-weight:600;color:var(--text);text-align:center}
+.acts{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:24px}
+.acts .ib{color:var(--text)}
+.acts .playbig{width:72px;height:72px;border-radius:50%;background:var(--text);color:#000;display:grid;place-items:center}
+.acts .playbig:active,.acts .ib:active{transform:scale(.9)}
+.albumList{background:#111113;min-height:50vh;padding-top:6px}
+.qrow{display:flex;align-items:center;gap:12px;padding:14px 20px 12px;font-size:14px;color:var(--sec);line-height:1.3}
+.qtag{border:1.5px solid #c9a227;color:#e3c25a;border-radius:4px;padding:3px 6px;font-size:11px;font-weight:700;letter-spacing:.6px}
+.qrow b{color:var(--text);font-weight:500}
 .sub{margin-top:4px;font-size:17px;color:rgba(245,245,247,.78);text-align:left}
 .meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px;font-size:13px;color:var(--sec)}
 .badge{height:20px;padding:0 7px;border:1px solid var(--out);border-radius:4px;font-size:11px;font-weight:600;letter-spacing:.5px;color:#d1d1d6;display:inline-flex;align-items:center}
@@ -97,7 +112,7 @@ h1{margin:2px 0 0;font-size:34px;font-weight:700;letter-spacing:-.6px}
 #pArt{width:min(86vw,46vh,400px);margin-top:3vh;border-radius:6px;transition:transform .5s cubic-bezier(.3,1.3,.5,1),box-shadow .5s;box-shadow:0 24px 60px rgba(0,0,0,.6)}
 #pArt.paused{transform:scale(.86);box-shadow:0 10px 24px rgba(0,0,0,.35)}
 .pInfo{width:min(86vw,400px);margin-top:4vh;display:flex;flex-direction:column;gap:3px}
-#pTitle{font-size:23px;font-weight:700;letter-spacing:-.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pTitle{font-family:var(--serif);font-size:25px;font-weight:600;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #pArtist{font-size:17px;color:rgba(255,255,255,.75);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #pAlbum{font-size:13px;color:rgba(255,255,255,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .scrub{width:min(86vw,400px);margin-top:2.4vh}
@@ -240,6 +255,8 @@ const ICON = {
   gear: '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>',
   shuffle: '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h3.5c4 0 7 10 11 10H21M3 17h3.5c1.6 0 3-1.6 4.3-3.6M13.2 9.6C14.5 7.8 15.8 7 17.5 7H21M18 4l3 3-3 3M18 14l3 3-3 3"/></svg>',
   chev: '<svg width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="#636366" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 1.5L6.5 7l-5 5.5"/></svg>',
+  qadd: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 6h12M3 11h12M3 16h8M18 13v8M14 17h8"/></svg>',
+  qnext: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 18h18M9 12h12M3 9.5l3.5 2.5L3 14.5z"/></svg>',
   mix: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l12-12M14 4l1 2 2 1-2 1-1 2-1-2-2-1 2-1zM19 11l.6 1.4L21 13l-1.4.6L19 15l-.6-1.4L17 13l1.4-.6z"/></svg>',
 };
 const icon = (name, size) => ICON[name].replace(/ZZ/g, size);
@@ -271,7 +288,7 @@ async function api(path, q, opts = {}) {
 }
 const items = async (q) => (await api('/Items', { userId: auth.userId, EnableImageTypes: 'Primary', ImageTypeLimit: 1, EnableUserData: false, ...q })).Items || [];
 const J = {
-  albums: () => items({ IncludeItemTypes: 'MusicAlbum', Recursive: true, SortBy: 'SortName', SortOrder: 'Ascending', Fields: 'DateCreated' }),
+  albums: () => items({ IncludeItemTypes: 'MusicAlbum', Recursive: true, SortBy: 'SortName', SortOrder: 'Ascending', Fields: 'DateCreated,Genres' }),
   artists: async () => (await api('/Artists/AlbumArtists', { userId: auth.userId, SortBy: 'SortName', EnableImageTypes: 'Primary', ImageTypeLimit: 1, EnableUserData: false })).Items || [],
   playlists: async () => (await items({ IncludeItemTypes: 'Playlist', Recursive: true, SortBy: 'SortName', Fields: 'ChildCount' })).filter((p) => p.MediaType !== 'Video'),
   albumTracks: (id) => items({ ParentId: id, IncludeItemTypes: 'Audio', Recursive: true, SortBy: 'ParentIndexNumber,IndexNumber,SortName', Fields: 'MediaSources' }),
@@ -318,6 +335,12 @@ function quality(it) {
   if (d.length) parts.push(d.join(' / '));
   return parts.join(' ');
 }
+function qualityParts(it) {
+  const st = it && it.MediaSources && it.MediaSources[0] && (it.MediaSources[0].MediaStreams || []).find((s) => s.Type === 'Audio');
+  if (!st) return null;
+  const k = st.SampleRate ? st.SampleRate / 1000 : 0;
+  return { codec: (st.Codec || '').toUpperCase(), bits: st.BitDepth ? st.BitDepth + '-bit' : '', rate: k ? (Number.isInteger(k) ? k : k.toFixed(1)) + ' kHz' : '' };
+}
 function artHTML(it, px, extra = '') {
   const src = imgURL(it, px);
   return `<div class="art ${extra}">${src ? `<img src="${esc(src)}" alt="" loading="lazy" decoding="async" onload="this.classList.add('ok')">` : ''}</div>`;
@@ -335,9 +358,8 @@ function tintFor(it) {
       try {
         const c = document.createElement('canvas'); c.width = c.height = 1;
         const x = c.getContext('2d'); x.drawImage(img, 0, 0, 1, 1);
-        let [r, g, b] = x.getImageData(0, 0, 1, 1).data;
-        const peak = Math.max(r, g, b) / 255; if (peak > 0.55) { const k = 0.55 / peak; r *= k; g *= k; b *= k; }
-        const col = `${Math.round(r)},${Math.round(g)},${Math.round(b)}`;
+        const [r, g, b] = x.getImageData(0, 0, 1, 1).data;
+        const col = deepen(r, g, b);
         tintCache.set(src, col); resolve(col);
       } catch { resolve(null); }
     };
@@ -346,9 +368,25 @@ function tintFor(it) {
   });
 }
 
+// Turn a cover's average color into a deep, muted background that white text reads well on.
+function deepen(r, g, b) {
+  r /= 255; g /= 255; b /= 255;
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+  let h = 0, sat = 0, l = (mx + mn) / 2;
+  if (d) {
+    sat = d / (1 - Math.abs(2 * l - 1));
+    h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+    h *= 60; if (h < 0) h += 360;
+  }
+  sat = Math.min(sat, 0.42); l = 0.24;
+  const c = (1 - Math.abs(2 * l - 1)) * sat, xx = c * (1 - Math.abs((h / 60) % 2 - 1)), m = l - c / 2;
+  const [R, G, B] = h < 60 ? [c, xx, 0] : h < 120 ? [xx, c, 0] : h < 180 ? [0, c, xx] : h < 240 ? [0, xx, c] : h < 300 ? [xx, 0, c] : [c, 0, xx];
+  return [R, G, B].map((v) => Math.round((v + m) * 255)).join(',');
+}
+
 // ---------- library ----------
 const lib = { albums: [], artists: [], playlists: [] };
-const slim = (a) => ({ Id: a.Id, Name: a.Name, Type: a.Type, AlbumArtist: a.AlbumArtist, AlbumArtists: a.AlbumArtists, Artists: a.Artists, ProductionYear: a.ProductionYear, DateCreated: a.DateCreated, ImageTags: a.ImageTags, ChildCount: a.ChildCount, MediaType: a.MediaType });
+const slim = (a) => ({ Id: a.Id, Name: a.Name, Type: a.Type, AlbumArtist: a.AlbumArtist, AlbumArtists: a.AlbumArtists, Artists: a.Artists, ProductionYear: a.ProductionYear, DateCreated: a.DateCreated, ImageTags: a.ImageTags, ChildCount: a.ChildCount, MediaType: a.MediaType, Genres: a.Genres });
 function loadCache() {
   const c = store.get('lib.' + auth.userId, null);
   if (c) Object.assign(lib, c);
@@ -468,13 +506,25 @@ async function collectionView(r) {
   if (isAlbum && discs.length > 1) {
     rows = discs.map((d) => `<div class="pad eyebrow" style="margin:16px 0 6px">Disc ${d}</div>` + trackRowsIndexed(tr, (t) => (t.ParentIndexNumber || 1) === d)).join('');
   } else rows = isAlbum ? trackRows(tr, true) : trackRows(tr, false);
-  v.innerHTML = `<div style="position:relative;isolation:isolate"><div class="tint" id="tint"></div>
+  const qp = isAlbum && tr[0] ? qualityParts(tr[0]) : null;
+  const kicker = [isAlbum && it.Genres && it.Genres[0], isAlbum && it.ProductionYear].filter(Boolean).join(' • ') || (isAlbum ? '' : 'Playlist');
+  const artistBtn = isAlbum ? (it.AlbumArtists && it.AlbumArtists[0] ? `<button class="sub c" data-open="artist" data-id="${esc(it.AlbumArtists[0].Id)}">${esc(albumArtistOf(it))}</button>` : `<div class="sub c">${esc(albumArtistOf(it))}</div>`) : '';
+  const count = [tr.length && tr.length + ' tracks', tr.length && Math.round(total / 60) + ' min'].filter(Boolean).join(' · ');
+  const qrow = qp ? `<div class="qrow">${qp.codec ? `<span class="qtag">${esc(qp.codec)}</span>` : ''}<span><b>${esc(qp.bits)}</b>${qp.bits && qp.rate ? '<br>' : ''}${esc(qp.rate)}</span><span style="margin-left:auto">${count}</span></div>` : (count ? `<div class="qrow"><span>${count}</span></div>` : '');
+  v.innerHTML = `<div class="albumPage" id="tint">
     <div class="bar"><button class="ib" data-act="back" aria-label="Back">${ICON.back}</button></div>
-    <div class="hero">${artHTML(it, 250)}</div>
-    <div class="pad"><h2 class="title2">${esc(it.Name)}</h2>${artistLink}
-      <div class="meta">${meta ? `<span>${meta}</span>` : ''}${q ? `<span class="badge">${esc(q)}</span>` : ''}</div>
-      <div class="btns"><button class="pill fill" data-act="playAll">${icon('play', 15)}Play</button><button class="pill" data-act="shufflePage">${ICON.shuffle.replace('width="21" height="21"', 'width="17" height="17"')}Shuffle</button></div></div>
-    ${rows}</div>`;
+    <div class="albumTop"><div class="hero">${artHTML(it, 250)}</div>
+    ${kicker ? `<div class="kicker c">${esc(kicker)}</div>` : ''}
+    <h2 class="title2 c">${esc(it.Name)}</h2>${artistBtn}
+    <div class="acts">
+      <button class="ib" data-act="queueAll" aria-label="Add to queue">${ICON.qadd}</button>
+      <button class="ib" data-act="shufflePage" aria-label="Shuffle">${ICON.shuffle.replace('width="21" height="21"', 'width="24" height="24"')}</button>
+      <button class="playbig" data-act="playAll" aria-label="Play">${icon('play', 28)}</button>
+      <button class="ib" data-act="nextAll" aria-label="Play next">${ICON.qnext}</button>
+      ${isAlbum ? `<button class="ib" data-act="albumMix" aria-label="Instant Mix">${ICON.mix.replace('width="17" height="17"', 'width="23" height="23"')}</button>` : `<span style="width:44px"></span>`}
+    </div>
+  </div>
+  <div class="albumList">${qrow}${rows}</div></div>`;
   applyTint(it);
 }
 function trackRowsIndexed(all, pred) {
@@ -486,7 +536,7 @@ function trackRowsIndexed(all, pred) {
 }
 async function applyTint(it) {
   const col = await tintFor(it), el = $('tint');
-  if (el) el.style.background = `linear-gradient(180deg, rgba(${col || '31,31,31'},.8) 0%, rgba(${col || '31,31,31'},.33) 50%, #000 100%)`;
+  if (el) el.style.backgroundColor = `rgb(${col || '38,38,38'})`;
 }
 async function artistView(r) {
   const v = $('view'), it = r.item;
@@ -540,6 +590,8 @@ const player = {
     updateUI();
   },
   cycleRepeat() { this.repeat = (this.repeat + 1) % 3; updateUI(); },
+  playNext(list) { if (!list.length) return; if (!this.queue.length) return this.play(list); this.queue.splice(this.index + 1, 0, ...list); if (this.original) this.original.push(...list); renderQueue(); toast(list.length === 1 ? 'Playing next' : list.length + ' tracks will play next'); },
+  addToQueue(list) { if (!list.length) return; if (!this.queue.length) return this.play(list); this.queue.push(...list); if (this.original) this.original.push(...list); renderQueue(); toast(list.length === 1 ? 'Added to queue' : 'Added ' + list.length + ' tracks to queue'); },
   trackChanged() {
     const t = this.current();
     this.reportedId = t.Id; this.lastReport = Date.now();
@@ -602,7 +654,7 @@ function updateUI(trackChange) {
     $('pQual').textContent = quality(t);
     if (lastTintItem !== (artRef(t) || [])[0]) {
       lastTintItem = (artRef(t) || [])[0];
-      tintFor(t).then((col) => { const c = col || '31,31,31'; $('pBg').style.background = `linear-gradient(180deg, rgb(${c}) 0%, rgba(${c},.67) 28%, #0b0b0c 72%)`; });
+      tintFor(t).then((col) => { const c = col || '38,38,38'; $('pBg').style.background = `linear-gradient(180deg, rgb(${c}) 0%, rgb(${c}) 50%, rgba(${c},.55) 100%), #0b0b0c`; });
     }
     renderQueue();
   }
@@ -691,6 +743,9 @@ $('view').addEventListener('click', async (e) => {
     case 'shuffleAll': try { const t = await J.random(); if (t.length) { player.play(t); toast('Shuffling your library'); } } catch (err) { toast(err.message); } break;
     case 'playAll': player.play(r.tracks || []); break;
     case 'shufflePage': player.play(r.tracks || [], 0, true); break;
+    case 'queueAll': player.addToQueue(r.tracks || []); break;
+    case 'nextAll': player.playNext(r.tracks || []); break;
+    case 'albumMix': try { const t = await J.mix(r.item.Id); if (t.length) player.play(t); } catch (err) { toast(err.message); } break;
     case 'artistPlay': case 'artistShuffle':
       try { const t = await J.artistTracks(r.item.Id); player.play(t, 0, el.dataset.act === 'artistShuffle'); } catch (err) { toast(err.message); } break;
     case 'artistMix': try { const t = await J.mix(r.item.Id); if (t.length) player.play(t); } catch (err) { toast(err.message); } break;
